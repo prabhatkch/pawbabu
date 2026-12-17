@@ -2,7 +2,7 @@ use crate::models::{AppData, AppSettings, ReminderPayload, TaskItem};
 use crate::store::{broadcast_data, persist_data, AppState};
 use crate::tray::{show_manager_window, TrayState};
 use chrono::{Duration, Local, NaiveDateTime};
-use tauri::{AppHandle, Emitter, State};
+use tauri::{AppHandle, Emitter, Manager, State};
 use tauri_plugin_autostart::ManagerExt;
 use uuid::Uuid;
 
