@@ -1,6 +1,6 @@
 use crate::models::{AppData, AppSettings, ReminderPayload, TaskItem};
 use crate::store::{broadcast_data, persist_data, AppState};
-use crate::tray::{show_manager_window, TrayState};
+use crate::tray::{set_pet_window_visible, show_manager_window, TrayState};
 use chrono::{Duration, Local, NaiveDateTime};
 use tauri::{AppHandle, Emitter, Manager, State};
 use tauri_plugin_autostart::ManagerExt;
@@ -175,9 +175,12 @@ pub fn update_settings(
         let _ = autostart_manager.disable();
     }
 
+    set_pet_window_visible(&app, settings.pet_visible);
+
     if let Some(tray) = app.try_state::<TrayState>() {
         let _ = tray.dnd_item.set_checked(settings.dnd);
         let _ = tray.sound_item.set_checked(settings.sound);
+        let _ = tray.pet_visible_item.set_checked(settings.pet_visible);
     }
 
     let updated = {

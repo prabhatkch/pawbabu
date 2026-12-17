@@ -24,6 +24,7 @@ pub fn run() {
             let (initial_data, data_path) = load_or_init_data(handle);
             let initial_dnd = initial_data.settings.dnd;
             let initial_sound = initial_data.settings.sound;
+            let initial_pet_visible = initial_data.settings.pet_visible;
 
             app.manage(AppState {
                 data: Mutex::new(initial_data),
@@ -31,7 +32,8 @@ pub fn run() {
                 data_path,
             });
 
-            tray::setup_tray(handle, initial_dnd, initial_sound)?;
+            tray::setup_tray(handle, initial_dnd, initial_sound, initial_pet_visible)?;
+            tray::set_pet_window_visible(handle, initial_pet_visible);
             scheduler::spawn_scheduler(handle.clone());
 
             // Keep Pawbabu running in the background when the manager window is closed

@@ -6,6 +6,17 @@ use tauri::{AppHandle, Manager};
 pub struct TrayState {
     pub dnd_item: CheckMenuItem<tauri::Wry>,
     pub sound_item: CheckMenuItem<tauri::Wry>,
+    pub pet_visible_item: CheckMenuItem<tauri::Wry>,
+}
+
+pub fn set_pet_window_visible(app: &AppHandle, visible: bool) {
+    if let Some(win) = app.get_webview_window("pet") {
+        if visible {
+            let _ = win.show();
+        } else {
+            let _ = win.hide();
+        }
+    }
 }
 
 pub fn show_manager_window(app: &AppHandle) {
@@ -16,8 +27,21 @@ pub fn show_manager_window(app: &AppHandle) {
     }
 }
 
-pub fn setup_tray(app: &AppHandle, initial_dnd: bool, initial_sound: bool) -> tauri::Result<()> {
+pub fn setup_tray(
+    app: &AppHandle,
+    initial_dnd: bool,
+    initial_sound: bool,
+    initial_pet_visible: bool,
+) -> tauri::Result<()> {
     let open_item = MenuItem::with_id(app, "open", "Open Pawbabu", true, None::<&str>)?;
+    let pet_visible_item = CheckMenuItem::with_id(
+        app,
+        "pet_visible",
+        "Show Desktop Pet",
+        true,
+        initial_pet_visible,
+        None::<&str>,
+    )?;
     let dnd_item = CheckMenuItem::with_id(
         app,
         "dnd",
@@ -36,11 +60,21 @@ pub fn setup_tray(app: &AppHandle, initial_dnd: bool, initial_sound: bool) -> ta
     )?;
     let quit_item = MenuItem::with_id(app, "quit", "Quit Pawbabu", true, None::<&str>)?;
 
-    let menu = Menu::with_items(app, &[&open_item, &dnd_item, &sound_item, &quit_item])?;
+    let menu = Menu::with_items(
+        app,
+        &[
+            &open_item,
+            &pet_visible_item,
+            &dnd_item,
+            &sound_item,
+            &quit_item,
+        ],
+    )?;
 
     app.manage(TrayState {
         dnd_item: dnd_item.clone(),
         sound_item: sound_item.clone(),
+        pet_visible_item: pet_visible_item.clone(),
     });
 
     let icon = app
@@ -54,6 +88,20 @@ pub fn setup_tray(app: &AppHandle, initial_dnd: bool, initial_sound: bool) -> ta
         .menu(&menu)
         .on_menu_event(|app, event| match event.id().as_ref() {
             "open" => show_manager_window(app),
+            "pet_visible" => {
+                let state = app.state::<AppState>();
+                let updated = {
+                    let mut data = state.data.lock().expect("AppData mutex poisoned");
+                    data.settings.pet_visible = !data.settings.pet_visible;
+                    let _ = persist_data(&state.data_path, &data);
+                    data.clone()
+                };
+                set_pet_window_visible(app, updated.settings.pet_visible);
+                if let Some(tray) = app.try_state::<TrayState>() {
+                    let _ = tray.pet_visible_item.set_checked(updated.settings.pet_visible);
+                }
+                broadcast_data(app, &updated);
+            }
             "dnd" => {
                 let state = app.state::<AppState>();
                 let updated = {

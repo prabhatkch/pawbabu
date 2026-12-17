@@ -13,6 +13,10 @@ pub struct TaskItem {
     pub snoozed_until: Option<String>,
 }
 
+fn default_true() -> bool {
+    true
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AppSettings {
@@ -22,6 +26,8 @@ pub struct AppSettings {
     pub dnd: bool,
     pub sound: bool,
     pub pet_size: String, // "small" | "medium" | "large"
+    #[serde(default = "default_true")]
+    pub pet_visible: bool,
 }
 
 impl Default for AppSettings {
@@ -33,6 +39,7 @@ impl Default for AppSettings {
             dnd: false,
             sound: true,
             pet_size: "medium".to_string(),
+            pet_visible: true,
         }
     }
 }

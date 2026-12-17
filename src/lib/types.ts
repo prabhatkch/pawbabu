@@ -32,6 +32,7 @@ export interface AppSettings {
   dnd: boolean
   sound: boolean
   petSize: PetSize
+  petVisible: boolean
 }
 
 export interface AppData {

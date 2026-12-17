@@ -179,6 +179,18 @@
       <div class="settings-card">
         <div class="setting-row">
           <div>
+            <div class="setting-title">Show desktop pet</div>
+            <div class="setting-sub">Hide your pet from the screen anytime (reminders still notify you)</div>
+          </div>
+          <Toggle
+            checked={$settingsStore.petVisible}
+            label="Show desktop pet"
+            onChange={(v) => patchSettings({ petVisible: v })}
+          />
+        </div>
+
+        <div class="setting-row">
+          <div>
             <div class="setting-title">Launch at login</div>
             <div class="setting-sub">Start Pawbabu automatically when you sign in</div>
           </div>

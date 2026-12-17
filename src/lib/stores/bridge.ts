@@ -9,7 +9,8 @@ export const DEFAULT_APP_DATA: AppData = {
     autostart: false,
     dnd: false,
     sound: true,
-    petSize: 'medium'
+    petSize: 'medium',
+    petVisible: true
   },
   tasks: []
 }

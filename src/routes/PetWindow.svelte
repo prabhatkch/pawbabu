@@ -3,7 +3,7 @@
   import type { PetId, PetState, ReminderPayload } from '../lib/types'
   import { isTauriEnv, subscribeEvents } from '../lib/stores/bridge'
   import { completeTask, dismissReminder, refreshAppData, snoozeTask, tasksStore } from '../lib/stores/tasks'
-  import { openManagerWindow, settingsStore } from '../lib/stores/settings'
+  import { openManagerWindow, settingsStore, updateSettings } from '../lib/stores/settings'
   import { playReminderChime } from '../lib/sound'
   import PetAvatar from '../lib/pets/PetAvatar.svelte'
   import Bubble from '../lib/components/Bubble.svelte'
@@ -91,6 +91,11 @@
     resetSleepTimer()
   }
 
+  async function handleHidePet(e: MouseEvent) {
+    e.stopPropagation()
+    await updateSettings({ ...$settingsStore, petVisible: false })
+  }
+
   onMount(async () => {
     document.body.classList.add('is-pet-window')
     await refreshAppData()
@@ -139,6 +144,16 @@
     }}
     title="Drag to move • Double-click to open Pawbabu"
   >
+    <button
+      type="button"
+      class="pet-hide-btn"
+      title="Hide pet from screen (re-enable anytime from tray or Settings)"
+      aria-label="Hide pet from screen"
+      on:mousedown|stopPropagation
+      on:click={handleHidePet}
+    >
+      ✕
+    </button>
     <PetAvatar pet={currentPet} state={petState} size={petSizePx} />
   </div>
 </main>
@@ -164,11 +179,41 @@
   }
 
   .pet-hitbox {
+    position: relative;
     cursor: grab;
     display: flex;
     align-items: center;
     justify-content: center;
     filter: drop-shadow(0 8px 14px rgba(0, 0, 48, 0.14));
+  }
+
+  .pet-hide-btn {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(0, 0, 48, 0.72);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.16s ease, transform 0.16s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pet-hitbox:hover .pet-hide-btn {
+    opacity: 1;
+  }
+
+  .pet-hide-btn:hover {
+    transform: scale(1.1);
+    background: #ef4444;
   }
 
   .pet-hitbox:active {
