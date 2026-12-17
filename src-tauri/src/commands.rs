@@ -200,10 +200,13 @@ pub fn open_manager_window(app: AppHandle) {
 
 #[tauri::command]
 pub fn trigger_test_reminder(app: AppHandle, state: State<AppState>) {
-    let pet = {
+    let (pet, sound_enabled) = {
         let data = state.data.lock().expect("AppData mutex poisoned");
-        data.settings.default_pet.clone()
+        (data.settings.default_pet.clone(), data.settings.sound)
     };
+    if sound_enabled {
+        crate::sound::play_native_chime();
+    }
     let payload = ReminderPayload {
         task_id: "preview".to_string(),
         title: "Time to stretch! 🐾".to_string(),

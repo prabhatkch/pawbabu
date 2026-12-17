@@ -22,7 +22,7 @@ pub fn check_due_reminders(app: &AppHandle) {
     let state = app.state::<AppState>();
     let now = Local::now();
 
-    let due_items: Vec<ReminderPayload> = {
+    let (sound_enabled, due_items): (bool, Vec<ReminderPayload>) = {
         let data = state.data.lock().expect("AppData mutex poisoned");
         if data.settings.dnd {
             return;
@@ -59,11 +59,15 @@ pub fn check_due_reminders(app: &AppHandle) {
                 }
             }
         }
-        list
+        (data.settings.sound, list)
     };
 
     if due_items.is_empty() {
         return;
+    }
+
+    if sound_enabled {
+        crate::sound::play_native_chime();
     }
 
     let pet_visible = app

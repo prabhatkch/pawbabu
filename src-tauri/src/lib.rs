@@ -1,6 +1,7 @@
 mod commands;
 mod models;
 mod scheduler;
+mod sound;
 mod store;
 mod tray;
 

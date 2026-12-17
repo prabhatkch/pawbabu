@@ -71,7 +71,10 @@
     <div class="brand">
       <span class="brand-dot"><PetAvatar pet={$settingsStore.defaultPet} state="idle" size={34} /></span>
       <div>
-        <h1>Pawbabu</h1>
+        <div class="brand-title-row">
+          <h1>Pawbabu</h1>
+          <span class="readime-pill">by Readime</span>
+        </div>
         <p>Your gentle desktop task buddy</p>
       </div>
     </div>
@@ -259,8 +262,8 @@
       </div>
 
       <div class="about-card">
-        <strong>Pawbabu v0.1.0</strong>
-        <span>Made by Readime • 100% local &amp; private — no accounts, no tracking.</span>
+        <strong>Pawbabu v0.1.4 • Made by Readime</strong>
+        <span>100% local &amp; private — readime.com</span>
       </div>
     {/if}
   </main>
@@ -304,6 +307,22 @@
     margin: 0;
     font-size: 21px;
     font-weight: 800;
+  }
+
+  .brand-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .readime-pill {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--rd-accent);
+    background: var(--rd-surface);
+    padding: 2px 9px;
+    border-radius: 999px;
+    box-shadow: var(--rd-shadow-sm);
   }
 
   .brand p {
