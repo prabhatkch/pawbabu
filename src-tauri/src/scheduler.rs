@@ -22,7 +22,7 @@ pub fn check_due_reminders(app: &AppHandle) {
     let state = app.state::<AppState>();
     let now = Local::now();
 
-    let (sound_enabled, due_items): (bool, Vec<ReminderPayload>) = {
+    let (sound_enabled, user_name, due_items): (bool, String, Vec<ReminderPayload>) = {
         let data = state.data.lock().expect("AppData mutex poisoned");
         if data.settings.dnd {
             return;
@@ -59,7 +59,7 @@ pub fn check_due_reminders(app: &AppHandle) {
                 }
             }
         }
-        (data.settings.sound, list)
+        (data.settings.sound, data.settings.user_name.trim().to_string(), list)
     };
 
     if due_items.is_empty() {
@@ -79,11 +79,16 @@ pub fn check_due_reminders(app: &AppHandle) {
         if pet_visible {
             let _ = app.emit_to("pet", "pawbabu://reminder", item.clone());
         } else {
+            let body = if user_name.is_empty() {
+                format!("{} — Time to check in!", item.title)
+            } else {
+                format!("Hey {}! {} — Time to check in!", user_name, item.title)
+            };
             let _ = app
                 .notification()
                 .builder()
                 .title("Pawbabu Reminder")
-                .body(format!("{} — Time to check in!", item.title))
+                .body(body)
                 .show();
         }
     }

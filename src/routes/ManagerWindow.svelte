@@ -75,7 +75,11 @@
           <h1>Pawbabu</h1>
           <span class="readime-pill">by Readime</span>
         </div>
-        <p>Your gentle desktop task buddy</p>
+        <p>
+          {$settingsStore.userName?.trim()
+            ? `Hi ${$settingsStore.userName.trim()} — your gentle desktop task buddy`
+            : 'Your gentle desktop task buddy'}
+        </p>
       </div>
     </div>
 
@@ -182,6 +186,20 @@
       <div class="settings-card">
         <div class="setting-row">
           <div>
+            <div class="setting-title">Your name</div>
+            <div class="setting-sub">Your pet will call you by this name in reminders</div>
+          </div>
+          <input
+            type="text"
+            class="setting-input"
+            placeholder="e.g. Prabhat"
+            value={$settingsStore.userName}
+            on:input={(e) => patchSettings({ userName: e.currentTarget.value })}
+          />
+        </div>
+
+        <div class="setting-row">
+          <div>
             <div class="setting-title">Show desktop pet</div>
             <div class="setting-sub">Hide your pet from the screen anytime (reminders still notify you)</div>
           </div>
@@ -262,7 +280,7 @@
       </div>
 
       <div class="about-card">
-        <strong>Pawbabu v0.1.4 • Made by Readime</strong>
+        <strong>Pawbabu v0.1.5 • Made by Readime</strong>
         <span>100% local &amp; private — readime.com</span>
       </div>
     {/if}
@@ -482,7 +500,8 @@
     margin-top: 2px;
   }
 
-  .setting-select {
+  .setting-select,
+  .setting-input {
     padding: 8px 12px;
     border-radius: 12px;
     border: 1.5px solid #dbeafe;
@@ -490,6 +509,10 @@
     color: var(--rd-text);
     font-weight: 600;
     font-size: 13px;
+  }
+
+  .setting-input {
+    width: 170px;
   }
 
   .about-card {

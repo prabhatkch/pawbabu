@@ -10,7 +10,8 @@ export const DEFAULT_APP_DATA: AppData = {
     dnd: false,
     sound: true,
     petSize: 'medium',
-    petVisible: true
+    petVisible: true,
+    userName: ''
   },
   tasks: []
 }

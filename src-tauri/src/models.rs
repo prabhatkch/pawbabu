@@ -28,6 +28,8 @@ pub struct AppSettings {
     pub pet_size: String, // "small" | "medium" | "large"
     #[serde(default = "default_true")]
     pub pet_visible: bool,
+    #[serde(default)]
+    pub user_name: String,
 }
 
 impl Default for AppSettings {
@@ -40,6 +42,7 @@ impl Default for AppSettings {
             sound: true,
             pet_size: "medium".to_string(),
             pet_visible: true,
+            user_name: String::new(),
         }
     }
 }

@@ -33,6 +33,7 @@ export interface AppSettings {
   sound: boolean
   petSize: PetSize
   petVisible: boolean
+  userName: string
 }
 
 export interface AppData {

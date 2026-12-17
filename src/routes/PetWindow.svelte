@@ -48,8 +48,17 @@
     }
   }
 
+  function formatBubbleTitle(rawTitle: string): string {
+    const name = ($settingsStore.userName || '').trim()
+    if (!name) return rawTitle
+    return `Hey ${name}! ${rawTitle}`
+  }
+
   function handleReminder(payload: ReminderPayload) {
-    activeReminder = payload
+    activeReminder = {
+      ...payload,
+      title: formatBubbleTitle(payload.title)
+    }
     petState = 'alert'
     playReminderChime($settingsStore.sound)
   }
