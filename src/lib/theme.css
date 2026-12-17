@@ -1,0 +1,146 @@
+/* Values copied from Readime website (src/styles/tokens.css); token names below are fixed. */
+:root {
+  --rd-primary:   #000030;  /* Readime --ink */
+  --rd-secondary: #f4f8ff;  /* Readime --surface-alt */
+  --rd-accent:    #2563eb;  /* Readime --accent */
+  --rd-accent-hover: #1d4ed8;
+  --rd-accent-soft: rgba(37, 99, 235, 0.12);
+  --rd-bg:        #E0EDFF;  /* Readime --bg */
+  --rd-surface:   #ffffff;  /* Readime --surface */
+  --rd-text:      #000030;  /* Readime --ink */
+  --rd-muted:     #3a3a6a;  /* Readime --ink-muted */
+  --rd-ghost:     #8890b8;  /* Readime --ink-ghost */
+  --rd-success:   #10b981;  /* "Done" */
+  --rd-radius:    20px;     /* very round corners = cute */
+
+  /* Pet palette tints & shades derived from Readime palette */
+  --pet-cream:    #f4f8ff;
+  --pet-sky:      #bfdbfe;
+  --pet-blue:     #60a5fa;
+  --pet-cobalt:   #2563eb;
+  --pet-indigo:   #3a3a6a;
+  --pet-navy:     #000030;
+  --pet-blush:    #fbcfe8;
+
+  --rd-shadow-sm: 0 2px 10px rgba(0, 0, 48, 0.06);
+  --rd-shadow-md: 0 8px 24px rgba(0, 0, 48, 0.10);
+  --rd-shadow-lg: 0 16px 40px rgba(0, 0, 48, 0.14);
+
+  --rd-font: 'SF Pro Rounded', ui-rounded, 'Nunito', 'Quicksand', 'Segoe UI', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--rd-font);
+  color: var(--rd-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.is-pet-window {
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+}
+
+body.is-manager-window {
+  background: var(--rd-bg);
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+/* Shared Pet SVG Keyframe Animations */
+@keyframes paw-breathe {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-2px) scaleY(1.025); }
+}
+
+@keyframes paw-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.08); }
+}
+
+@keyframes paw-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-6deg); }
+  75% { transform: rotate(6deg); }
+}
+
+@keyframes paw-jump {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-9px) scale(1.04); }
+  60% { transform: translateY(0) scale(0.97); }
+  80% { transform: translateY(-4px) scale(1.02); }
+}
+
+@keyframes paw-celebrate {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-10px) rotate(-6deg); }
+  50% { transform: translateY(-2px) rotate(0deg); }
+  75% { transform: translateY(-10px) rotate(6deg); }
+}
+
+@keyframes paw-sleep-float {
+  0% { opacity: 0; transform: translate(0, 2px) scale(0.8); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translate(6px, -14px) scale(1.1); }
+}
+
+.pet-svg .pet-body {
+  transform-origin: 50% 80%;
+  animation: paw-breathe 3.2s ease-in-out infinite;
+}
+
+.pet-svg .pet-eyes {
+  transform-origin: 50% 48%;
+  animation: paw-blink 4.5s ease-in-out infinite;
+}
+
+.pet-svg .pet-tail {
+  transform-origin: 70% 75%;
+  animation: paw-wiggle 2.8s ease-in-out infinite;
+}
+
+.pet-svg.state-blink .pet-eyes {
+  animation: none;
+  transform: scaleY(0.08);
+}
+
+.pet-svg.state-happy .pet-body,
+.pet-svg.state-happy .pet-ears {
+  animation: paw-wiggle 0.9s ease-in-out infinite;
+}
+
+.pet-svg.state-alert .pet-body {
+  animation: paw-jump 0.85s ease-in-out infinite;
+}
+
+.pet-svg.state-celebrate .pet-body {
+  animation: paw-celebrate 0.75s ease-in-out infinite;
+}
+
+.pet-svg.state-sleep .pet-body {
+  animation: paw-breathe 4.4s ease-in-out infinite;
+  opacity: 0.92;
+}
+
+.pet-svg .pet-zzz {
+  display: none;
+  font-weight: 800;
+  fill: var(--rd-accent);
+  font-size: 12px;
+}
+
+.pet-svg.state-sleep .pet-zzz {
+  display: block;
+  animation: paw-sleep-float 2.4s ease-in-out infinite;
+}
